@@ -6,7 +6,14 @@ def split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> List[str]
     Split text into chunks with overlap.
     chunk_size : number of characters per chunk
     overlap    : number of characters shared between chunks
+    Raises ValueError if chunk_size <= overlap.
     """
+    if chunk_size <= overlap:
+        raise ValueError(f"chunk_size ({chunk_size}) must be greater than overlap ({overlap})")
+
+    if not text.strip():
+        return []
+
     chunks = []
     start = 0
 
@@ -25,6 +32,7 @@ def split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> List[str]
 def chunk_documents(documents: List[dict]) -> List[dict]:
     """
     Chunk all documents and return list of chunks with metadata.
+    Includes statistics: min, max and average chunk size.
     """
     all_chunks = []
 
@@ -36,11 +44,17 @@ def chunk_documents(documents: List[dict]) -> List[dict]:
                 "chunk_id": f"{doc['filename']}_chunk_{i}",
                 "filename": doc["filename"],
                 "chunk_index": i,
-                "text": chunk
+                "text": chunk,
+                "chunk_size": len(chunk)
             })
 
-        print(f"Done: {doc['filename']} - {len(chunks)} chunks created")
+        sizes = [len(c) for c in chunks]
+        print(f"Done: {doc['filename']} - {len(chunks)} chunks")
+        print(f"  Min size : {min(sizes)} chars")
+        print(f"  Max size : {max(sizes)} chars")
+        print(f"  Avg size : {int(sum(sizes)/len(sizes))} chars")
 
+    print(f"\nTotal chunks: {len(all_chunks)}")
     return all_chunks
 
 
@@ -50,6 +64,5 @@ if __name__ == "__main__":
     documents = load_all_pdfs("data")
     chunks = chunk_documents(documents)
 
-    print(f"\nTotal chunks : {len(chunks)}")
-    print(f"\nFirst chunk  :\n{chunks[0]['text']}")
-    print(f"\nSecond chunk :\n{chunks[1]['text']}")
+    print(f"\nFirst chunk :\n{chunks[0]['text']}")
+    print(f"\nSecond chunk:\n{chunks[1]['text']}")
