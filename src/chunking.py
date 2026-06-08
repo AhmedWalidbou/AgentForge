@@ -33,8 +33,7 @@ def clean_text(text: str) -> str:
 def split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> List[str]:
     """
     Split text into chunks with overlap.
-    chunk_size : number of characters per chunk
-    overlap    : number of characters shared between chunks
+    Tries to cut at sentence boundaries (. ! ?)
     Raises ValueError if chunk_size <= overlap.
     """
     if chunk_size <= overlap:
@@ -48,6 +47,18 @@ def split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> List[str]
 
     while start < len(text):
         end = start + chunk_size
+
+        if end < len(text):
+            # Try to cut at sentence boundary
+            cut = max(
+                text.rfind('.', start, end),
+                text.rfind('!', start, end),
+                text.rfind('?', start, end),
+                text.rfind('\n', start, end)
+            )
+            if cut > start:
+                end = cut + 1
+
         chunk = text[start:end]
 
         if chunk.strip():
