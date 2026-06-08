@@ -1,4 +1,33 @@
 from typing import List
+import re
+
+
+def clean_text(text: str) -> str:
+    """
+    Clean extracted PDF text.
+    Removes extra spaces, special characters and empty lines.
+    """
+    # Fix accented characters FIRST
+    text = text.replace('´e', 'é')
+    text = text.replace('´a', 'à')
+    text = text.replace('´u', 'ù')
+    text = text.replace('`e', 'è')
+
+    # Then replace remaining special chars
+    text = text.replace('´', "'")
+    text = text.replace('`', "'")
+
+    # Replace multiple spaces with single space
+    text = re.sub(r' +', ' ', text)
+
+    # Replace multiple newlines with single newline
+    text = re.sub(r'\n+', '\n', text)
+
+    # Remove leading/trailing whitespace per line
+    lines = [line.strip() for line in text.split('\n')]
+    text = '\n'.join(line for line in lines if line)
+
+    return text
 
 
 def split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> List[str]:
@@ -32,12 +61,13 @@ def split_text(text: str, chunk_size: int = 500, overlap: int = 50) -> List[str]
 def chunk_documents(documents: List[dict]) -> List[dict]:
     """
     Chunk all documents and return list of chunks with metadata.
-    Includes statistics: min, max and average chunk size.
+    Includes text cleaning and statistics.
     """
     all_chunks = []
 
     for doc in documents:
-        chunks = split_text(doc["text"])
+        cleaned_text = clean_text(doc["text"])
+        chunks = split_text(cleaned_text)
 
         for i, chunk in enumerate(chunks):
             all_chunks.append({
