@@ -45,20 +45,29 @@ class AgentForge:
         print(f"\nPipeline ready in {self.build_time_ms:.2f} ms")
         get_collection_stats(self.client)
 
-    def ask(self, query: str, top_k: int = 3) -> dict:
+    def ask(self, query: str, top_k: int = 3, score_threshold: float = 0.4) -> dict:
         """
         Ask a question and get an answer with sources.
         Raises RuntimeError if pipeline is not built yet.
+        Skips Mistral if all scores are below threshold.
         """
         if not self.is_ready:
             raise RuntimeError("Pipeline not ready. Call build() first.")
 
         start = time.time()
         results = retrieve(query, self.model, self.client, top_k)
-        answer = generate_answer(query, results)
+
+        avg_score = sum(r["score"] for r in results) / len(results) if results else 0
+
+        if avg_score < score_threshold:
+            answer = "Cette question est hors sujet par rapport aux documents disponibles."
+            print(f"Low scores (avg={avg_score:.4f}) — Mistral not called")
+        else:
+            answer = generate_answer(query, results)
+
         elapsed = (time.time() - start) * 1000
 
-        found = len(results) > 0
+        found = avg_score >= score_threshold
         self.qa_log.append({
             "query": query,
             "elapsed_ms": round(elapsed, 2),
@@ -69,6 +78,7 @@ class AgentForge:
             "query": query,
             "answer": answer,
             "elapsed_ms": round(elapsed, 2),
+            "avg_score": round(avg_score, 4),
             "sources": [
                 {
                     "filename": r["filename"],
