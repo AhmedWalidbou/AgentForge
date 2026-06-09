@@ -8,5 +8,35 @@
       "rapport_TI.pdf"
     ],
     "elapsed_ms": 954.35
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Le codage de Huffman est un code à longueur variable optimal qui attribue les codes les plus courts aux symboles les plus probables. Cela permet de minimiser la longueur totale du flux transmis.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 572.76
+  },
+  {
+    "query": "Comment fonctionne le code de Hamming ?",
+    "answer": "Le code de Hamming est un **code en bloc linéaire systématique** qui transforme **k = 4 bits de données** en **n = 7 bits codés**. Il introduit une redondance \"intelligente\" pour détecter et corriger les erreurs (comme une inversion de bit) dans le canal de transmission, ce qui permet de restaurer l'intégrité du message dans une certaine limite physique.\n\n*(Source : rapport_TI.pdf, sections 3.1 et 3.1.1)*",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 1066.95
+  },
+  {
+    "query": "Qu'est-ce que le RSB ?",
+    "answer": "I cannot find this information in the documents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 1264.86
   }
 ]
