@@ -38,5 +38,25 @@
       "rapport_TI.pdf"
     ],
     "elapsed_ms": 1264.86
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Le codage de Huffman est un code à longueur variable optimal qui attribue les codes les plus courts aux symboles les plus probables.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 973.45
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Le codage de Huffman est un code à longueur variable optimal qui attribue les codes les plus courts aux symboles les plus probables.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 1139.85
   }
 ]
