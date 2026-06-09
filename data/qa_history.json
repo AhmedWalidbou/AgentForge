@@ -58,5 +58,35 @@
       "rapport_TI.pdf"
     ],
     "elapsed_ms": 1139.85
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Le codage de Huffman est un code à longueur variable optimal qui attribue les codes les plus courts aux symboles les plus probables. Cela permet de minimiser la longueur totale du flux transmis en réduisant le nombre de bits utilisés pour les symboles fréquents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 3186.71
+  },
+  {
+    "query": "Comment fonctionne le code de Hamming ?",
+    "answer": "Le code de Hamming (7,4) est un code en bloc linéaire systématique qui transforme **k = 4 bits de données** en **n = 7 bits codés**. Il introduit une redondance \"intelligente\" pour détecter et corriger les erreurs (comme une inversion de bit) dans le message compressé, afin de restaurer l'intégrité du texte après transmission sur le réseau électrique.\n\n*(Source : rapport_TI.pdf, sections 3.1.1 et 3.1)*",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 2422.09
+  },
+  {
+    "query": "Qu'est-ce que le RSB ?",
+    "answer": "Le **RSB** (Rapport Signal sur Bruit) est mentionné dans le contexte comme un paramètre influençant la transmission en canal bruité et la réception, notamment dans la section **5.1** du rapport.\n\nD'après le contexte fourni :\n*\"5.1 1. Influence du Rapport Signal sur Bruit (RSB)\"*\n\nCela indique que le RSB est un indicateur clé pour évaluer la qualité de la transmission dans un environnement bruité, en comparant la puissance du signal utile à celle du bruit. Cependant, le contexte ne donne pas de définition détaillée ou de formule explicite pour le RSB.\n\n**Réponse :** Le RSB (Rapport Signal sur Bruit) est un paramètre qui mesure l'efficacité de la transmission en comparant la puissance du signal utile à celle du bruit dans un canal de communication.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 6629.05
   }
 ]

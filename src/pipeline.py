@@ -19,6 +19,7 @@ class AgentForge:
         self.client = None
         self.is_ready = False
         self.build_time_ms = None
+        self.qa_log = []
 
     def build(self) -> None:
         """
@@ -57,6 +58,13 @@ class AgentForge:
         answer = generate_answer(query, results)
         elapsed = (time.time() - start) * 1000
 
+        found = len(results) > 0
+        self.qa_log.append({
+            "query": query,
+            "elapsed_ms": round(elapsed, 2),
+            "found": found
+        })
+
         return {
             "query": query,
             "answer": answer,
@@ -71,6 +79,28 @@ class AgentForge:
             ]
         }
 
+    def report(self) -> None:
+        """
+        Print global summary of all questions asked.
+        """
+        if not self.qa_log:
+            print("No questions asked yet.")
+            return
+
+        total = len(self.qa_log)
+        found = sum(1 for q in self.qa_log if q["found"])
+        avg_time = sum(q["elapsed_ms"] for q in self.qa_log) / total
+
+        print("\n" + "="*60)
+        print("AGENTFORGE — GLOBAL REPORT")
+        print("="*60)
+        print(f"Build time     : {self.build_time_ms:.2f} ms")
+        print(f"Total questions: {total}")
+        print(f"Answers found  : {found}/{total}")
+        print(f"Success rate   : {(found/total)*100:.1f}%")
+        print(f"Avg response   : {avg_time:.2f} ms")
+        print("="*60)
+
 
 if __name__ == "__main__":
     agent = AgentForge(data_folder="data")
@@ -82,10 +112,6 @@ if __name__ == "__main__":
         "Qu'est-ce que le RSB ?"
     ]
 
-    print("\n" + "="*60)
-    print("AGENTFORGE — RAPPORT FINAL")
-    print("="*60)
-
     for question in questions:
         print(f"\nQuestion : {question}")
         response = agent.ask(question)
@@ -93,3 +119,5 @@ if __name__ == "__main__":
         print(f"Time     : {response['elapsed_ms']} ms")
         print(f"Sources  : {len(response['sources'])} found")
         print("-"*60)
+
+    agent.report()
