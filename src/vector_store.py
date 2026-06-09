@@ -6,6 +6,7 @@ import uuid
 
 COLLECTION_NAME = "agentforge"
 VECTOR_SIZE = 384
+MIN_SCORE = 0.3
 
 
 def get_qdrant_client() -> QdrantClient:
@@ -28,6 +29,33 @@ def create_collection(client: QdrantClient) -> None:
         )
     )
     print(f"Collection created: {COLLECTION_NAME}")
+
+
+def get_collection_stats(client: QdrantClient) -> dict:
+    """
+    Get statistics about the collection.
+    Returns number of points and vector size.
+    """
+    info = client.get_collection(COLLECTION_NAME)
+    stats = {
+        "points_count": info.points_count,
+        "vector_size": VECTOR_SIZE,
+        "collection_name": COLLECTION_NAME
+    }
+    print(f"Collection stats:")
+    print(f"  Points   : {stats['points_count']}")
+    print(f"  Vec size : {stats['vector_size']}")
+    return stats
+
+
+def reset_collection(client: QdrantClient) -> None:
+    """
+    Delete and recreate the collection.
+    Useful when reloading documents.
+    """
+    client.delete_collection(COLLECTION_NAME)
+    create_collection(client)
+    print(f"Collection reset: {COLLECTION_NAME}")
 
 
 def store_embeddings(client: QdrantClient, chunks: List[dict]) -> None:
@@ -53,13 +81,13 @@ def store_embeddings(client: QdrantClient, chunks: List[dict]) -> None:
         collection_name=COLLECTION_NAME,
         points=points
     )
-
     print(f"Stored: {len(points)} chunks in Qdrant")
 
 
-def search(client: QdrantClient, query_embedding: List[float], top_k: int = 3) -> List[dict]:
+def search(client: QdrantClient, query_embedding: List[float], top_k: int = 3, min_score: float = MIN_SCORE) -> List[dict]:
     """
     Search for the most similar chunks.
+    Filters results below min_score threshold.
     """
     results = client.query_points(
         collection_name=COLLECTION_NAME,
@@ -67,14 +95,18 @@ def search(client: QdrantClient, query_embedding: List[float], top_k: int = 3) -
         limit=top_k
     )
 
-    return [
+    filtered = [
         {
             "text": hit.payload["text"],
             "filename": hit.payload["filename"],
             "score": hit.score
         }
         for hit in results.points
+        if hit.score >= min_score
     ]
+
+    print(f"Results found: {len(filtered)} (min_score={min_score})")
+    return filtered
 
 
 if __name__ == "__main__":
@@ -92,13 +124,13 @@ if __name__ == "__main__":
     create_collection(client)
     store_embeddings(client, chunks)
 
+    get_collection_stats(client)
+
     query = "Qu'est-ce que le codage de Huffman ?"
     query_embedding = model.encode([query])[0].tolist()
-
     results = search(client, query_embedding, top_k=3)
 
     print(f"\nQuery: {query}")
-    print(f"\nTop 3 results:")
     for i, result in enumerate(results):
         print(f"\n--- Result {i+1} (score: {result['score']:.4f}) ---")
         print(result["text"][:200])
