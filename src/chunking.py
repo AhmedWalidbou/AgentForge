@@ -2,31 +2,24 @@ from typing import List
 import re
 
 
+MIN_CHUNK_CHARS = 100
+
+
 def clean_text(text: str) -> str:
     """
     Clean extracted PDF text.
     Removes extra spaces, special characters and empty lines.
     """
-    # Fix accented characters FIRST
     text = text.replace('´e', 'é')
     text = text.replace('´a', 'à')
     text = text.replace('´u', 'ù')
     text = text.replace('`e', 'è')
-
-    # Then replace remaining special chars
     text = text.replace('´', "'")
     text = text.replace('`', "'")
-
-    # Replace multiple spaces with single space
     text = re.sub(r' +', ' ', text)
-
-    # Replace multiple newlines with single newline
     text = re.sub(r'\n+', '\n', text)
-
-    # Remove leading/trailing whitespace per line
     lines = [line.strip() for line in text.split('\n')]
     text = '\n'.join(line for line in lines if line)
-
     return text
 
 
@@ -38,7 +31,6 @@ def get_adaptive_chunk_size(text: str) -> int:
     Long doc   > 20000 chars → chunk_size 800
     """
     length = len(text)
-
     if length < 5000:
         return 300
     elif length < 20000:
@@ -51,6 +43,7 @@ def split_text(text: str, chunk_size: int = None, overlap: int = 50) -> List[str
     """
     Split text into chunks with overlap.
     Tries to cut at sentence boundaries (. ! ?)
+    Filters chunks shorter than MIN_CHUNK_CHARS.
     Uses adaptive chunk size if chunk_size is not provided.
     Raises ValueError if chunk_size <= overlap.
     """
@@ -81,7 +74,7 @@ def split_text(text: str, chunk_size: int = None, overlap: int = 50) -> List[str
 
         chunk = text[start:end]
 
-        if chunk.strip():
+        if chunk.strip() and len(chunk.strip()) >= MIN_CHUNK_CHARS:
             chunks.append(chunk)
 
         start = end - overlap
@@ -89,10 +82,29 @@ def split_text(text: str, chunk_size: int = None, overlap: int = 50) -> List[str
     return chunks
 
 
+def deduplicate_chunks(chunks: List[str]) -> List[str]:
+    """
+    Remove duplicate or near-duplicate chunks.
+    Two chunks are duplicates if one contains the other entirely.
+    """
+    unique = []
+    for chunk in chunks:
+        is_duplicate = any(chunk.strip() in other.strip() for other in unique)
+        if not is_duplicate:
+            unique.append(chunk)
+
+    removed = len(chunks) - len(unique)
+    if removed > 0:
+        print(f"  Duplicates removed: {removed}")
+
+    return unique
+
+
 def chunk_documents(documents: List[dict]) -> List[dict]:
     """
     Chunk all documents and return list of chunks with metadata.
-    Includes text cleaning, adaptive chunk size and statistics.
+    Includes text cleaning, adaptive chunk size,
+    deduplication and statistics.
     """
     all_chunks = []
 
@@ -100,6 +112,7 @@ def chunk_documents(documents: List[dict]) -> List[dict]:
         cleaned_text = clean_text(doc["text"])
         chunk_size = get_adaptive_chunk_size(cleaned_text)
         chunks = split_text(cleaned_text, chunk_size=chunk_size)
+        chunks = deduplicate_chunks(chunks)
 
         for i, chunk in enumerate(chunks):
             all_chunks.append({
