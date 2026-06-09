@@ -2,6 +2,7 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from typing import List
 import uuid
+import os 
 
 
 COLLECTION_NAME = "agentforge"
@@ -11,9 +12,12 @@ MIN_SCORE = 0.3
 
 def get_qdrant_client() -> QdrantClient:
     """
-    Initialize Qdrant client (local in-memory).
+    Initialize Qdrant client with persistent storage.
+    Data is saved to disk and survives restarts.
     """
-    client = QdrantClient(":memory:")
+    storage_path = "data/qdrant_storage"
+    os.makedirs(storage_path, exist_ok=True)
+    client = QdrantClient(path=storage_path)
     return client
 
 
