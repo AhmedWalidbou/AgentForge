@@ -5,7 +5,8 @@ import json
 import os
 
 
-MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+# MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 CACHE_FILE = "data/embeddings_cache.json"
 DEFAULT_BATCH_SIZE = 32
 
