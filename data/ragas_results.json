@@ -1,5 +1,5 @@
 {
-  "faithfulness": 1.0,
-  "answer_relevancy": 1.0,
+  "faithfulness": 0.5,
+  "answer_relevancy": 0.5,
   "num_questions": 2
 }

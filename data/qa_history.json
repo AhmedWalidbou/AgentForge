@@ -128,5 +128,45 @@
       "rapport_TI.pdf"
     ],
     "elapsed_ms": 1011.83
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Je ne peux pas trouver cette information dans les documents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 427.13
+  },
+  {
+    "query": "Comment fonctionne le code de Hamming ?",
+    "answer": "Le code de Hamming (7,4) est un code en bloc linéaire systématique qui transforme **k = 4 bits de données** en **n = 7 bits codés**. Il introduit une redondance \"intelligente\" pour détecter et corriger les erreurs de transmission, comme les inversions de bits. Le message compressé par Huffman est particulièrement vulnérable aux erreurs, car une seule inversion peut perturber tout le décodage. Le code de Hamming permet de corriger ces erreurs en ajoutant des bits de parité qui permettent de localiser et de corriger les bits erronés.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 1277.1
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "I cannot find this information in the documents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 432.43
+  },
+  {
+    "query": "Comment fonctionne le code de Hamming ?",
+    "answer": "Le code de Hamming (7,4) est un code en bloc linéaire systématique qui transforme **4 bits de données** en **7 bits codés** en ajoutant une redondance pour détecter et corriger les erreurs. Voici son fonctionnement basé sur le contexte fourni :\n\n1. **Structure** :\n   - Il s'agit d'un code systématique, ce qui signifie que les 4 bits de données sont conservés tels quels dans le mot de code, et 3 bits de redondance (bits de parité) sont ajoutés.\n   - Les bits codés sont organisés de manière à permettre la détection et la correction d'une erreur unique (ou la détection de deux erreurs).\n\n2. **Protection contre les erreurs** :\n   - Le code introduit une redondance \"intelligente\" qui permet de corriger les erreurs causées par des inversions de bits dans le canal de transmission (par exemple, une seule erreur peut être corrigée).\n   - Cela est particulièrement utile pour protéger les messages compressés par Huffman, qui sont très sensibles aux erreurs (une seule inversion de bit peut rendre le texte illisible sans correction).\n\n3. **Application** :\n   - Le code de Hamming (7,4) est utilisé pour sécuriser la transmission des données en ajoutant des bits de parité qui permettent de localiser et corriger les erreurs sans nécessiter de retransmission.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 2121.95
   }
 ]

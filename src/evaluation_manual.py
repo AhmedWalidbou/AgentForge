@@ -1,5 +1,6 @@
 import os
 import json
+import re
 from mistralai import Mistral
 from typing import List
 from dotenv import load_dotenv
@@ -12,6 +13,23 @@ EVAL_RESULTS_FILE = "data/ragas_results.json"
 def get_mistral_client() -> Mistral:
     api_key = os.getenv("MISTRAL_API_KEY")
     return Mistral(api_key=api_key)
+
+
+def parse_score(text: str) -> float:
+    """
+    Robust parser for score extraction.
+    Handles: "0.85", "Score: 0.85", "0.85\n", "The score is 0.85"
+    Raises ValueError if no valid score found.
+    """
+    text = text.strip()
+
+    matches = re.findall(r'\b(0\.\d+|1\.0+|0|1)\b', text)
+
+    if not matches:
+        raise ValueError(f"No valid score found in: '{text}'")
+
+    score = float(matches[0])
+    return min(max(score, 0.0), 1.0)
 
 
 def evaluate_faithfulness(question: str, answer: str, contexts: List[str]) -> float:
@@ -37,11 +55,15 @@ Score (only the number):"""
         messages=[{"role": "user", "content": prompt}]
     )
 
+    raw = response.choices[0].message.content
+    print(f"  Raw faithfulness: '{raw[:50]}'")
     try:
-        score = float(response.choices[0].message.content.strip())
-        return min(max(score, 0.0), 1.0)
-    except:
-        return 0.5
+        score = parse_score(raw)
+        return score
+    except ValueError as e:
+        print(f"  Warning: could not parse faithfulness score: {e}")
+        print(f"  Raw response: '{raw}'")
+        return 0.0
 
 
 def evaluate_relevancy(question: str, answer: str) -> float:
@@ -66,11 +88,14 @@ Score (only the number):"""
         messages=[{"role": "user", "content": prompt}]
     )
 
+    raw = response.choices[0].message.content
     try:
-        score = float(response.choices[0].message.content.strip())
-        return min(max(score, 0.0), 1.0)
-    except:
-        return 0.5
+        score = parse_score(raw)
+        return score
+    except ValueError as e:
+        print(f"  Warning: could not parse relevancy score: {e}")
+        print(f"  Raw response: '{raw}'")
+        return 0.0
 
 
 def run_evaluation(questions: List[str], answers: List[str], contexts: List[List[str]]) -> dict:
