@@ -188,5 +188,41 @@
       "rapport_TI.pdf"
     ],
     "elapsed_ms": 859.54
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Le codage de Huffman est une méthode de compression de données qui attribue des codes de longueur variable aux symboles d'un message, où les symboles fréquents reçoivent des codes plus courts et les symboles rares des codes plus longs. Cela permet de minimiser la longueur totale du flux binaire transmis. Par exemple, dans le contexte fourni, le symbole 'T' est codé sur un seul bit ('1'), tandis que des symboles comme 'D' ou 'I' reçoivent des codes plus longs (3 ou 4 bits).",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 980.79
+  },
+  {
+    "query": "Comment fonctionne le code de Hamming ?",
+    "answer": "Le code de Hamming (7,4) est un code en bloc linéaire systématique qui transforme **k = 4 bits de données** en **n = 7 bits codés**. Il introduit une redondance \"intelligente\" pour détecter et corriger les erreurs de transmission, comme une inversion de bit, qui pourrait sinon rendre le message illisible.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 859.11
+  },
+  {
+    "query": "Qu'est-ce que le RSB ?",
+    "answer": "I cannot find this information in the documents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 702.01
   }
 ]
