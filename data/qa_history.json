@@ -168,5 +168,25 @@
       "rapport_TI.pdf"
     ],
     "elapsed_ms": 2121.95
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "I cannot find this information in the documents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 384.09
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Le codage de Huffman est une méthode de compression de données qui attribue des codes de longueur variable aux symboles d'une source, où les symboles fréquents reçoivent des codes plus courts et les symboles rares des codes plus longs. Cela permet de minimiser la longueur totale du flux binaire transmis. Dans le contexte fourni, la longueur moyenne obtenue est de 2,25 bits/symbole, avec un rendement d'environ 95,8%, démontrant son efficacité pour cette source.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 859.54
   }
 ]

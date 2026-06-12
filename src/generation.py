@@ -44,7 +44,7 @@ def save_qa_history(query: str, answer: str, sources: List[dict], elapsed_ms: fl
 def generate_answer(query: str, context_chunks: List[dict]) -> str:
     """
     Generate an answer using Mistral based on retrieved chunks.
-    Forces response in French.
+    Answers in the same language as the question.
     Measures generation time and saves to history.
     """
     client = get_mistral_client()
@@ -56,14 +56,14 @@ def generate_answer(query: str, context_chunks: List[dict]) -> str:
 
     prompt = f"""You are an expert assistant. Answer the question based ONLY on the context provided.
 Always answer in the same language as the question.
-If the answer is not in the context, answer in the question's language: "I cannot find this information in the documents."
-    
-Contexte :
+If the answer is not in the context, say: "I cannot find this information in the documents."
+
+Context:
 {context}
 
-Question : {query}
+Question: {query}
 
-Réponse en français :"""
+Answer:"""
 
     start_time = time.time()
 
