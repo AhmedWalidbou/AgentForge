@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-06-12T15:40:02.758832",
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "Le codage de Huffman est...",
+    "score": 0.8,
+    "verdict": "good"
+  },
+  {
+    "timestamp": "2026-06-12T15:40:02.759831",
+    "query": "Comment fonctionne Hamming ?",
+    "answer": "Le code de Hamming est...",
+    "score": 0.9,
+    "verdict": "good"
+  },
+  {
+    "timestamp": "2026-06-12T15:40:02.759831",
+    "query": "Qu'est-ce que le RSB ?",
+    "answer": "I cannot find...",
+    "score": 0.0,
+    "verdict": "poor"
+  }
+]
