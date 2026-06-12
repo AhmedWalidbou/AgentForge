@@ -224,5 +224,41 @@
       "rapport_TI.pdf"
     ],
     "elapsed_ms": 702.01
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "I cannot find this information in the documents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 381.35
+  },
+  {
+    "query": "Qu'est-ce que le codage de Huffman ?",
+    "answer": "I cannot find this information in the documents.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 390.15
+  },
+  {
+    "query": "Comment fonctionne le code de Hamming ?",
+    "answer": "Le code de Hamming (7,4) est un code en bloc linéaire systématique qui transforme **k = 4 bits de données** en **n = 7 bits codés** en ajoutant une redondance pour détecter et corriger les erreurs. Il utilise des bits de parité calculés à partir des bits de données pour identifier et corriger une inversion de bit unique dans le canal de transmission.",
+    "sources": [
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf",
+      "rapport_TI.pdf"
+    ],
+    "elapsed_ms": 786.97
   }
 ]
