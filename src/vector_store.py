@@ -2,7 +2,7 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from typing import List
 import uuid
-import os 
+import os
 
 
 COLLECTION_NAME = "agentforge"
@@ -21,10 +21,23 @@ def get_qdrant_client() -> QdrantClient:
     return client
 
 
+def collection_exists(client: QdrantClient) -> bool:
+    """
+    Check if the collection already exists.
+    """
+    collections = client.get_collections().collections
+    return any(c.name == COLLECTION_NAME for c in collections)
+
+
 def create_collection(client: QdrantClient) -> None:
     """
     Create a Qdrant collection for storing embeddings.
+    Skips creation if collection already exists.
     """
+    if collection_exists(client):
+        print(f"Collection already exists: {COLLECTION_NAME}")
+        return
+
     client.create_collection(
         collection_name=COLLECTION_NAME,
         vectors_config=VectorParams(
@@ -57,7 +70,8 @@ def reset_collection(client: QdrantClient) -> None:
     Delete and recreate the collection.
     Useful when reloading documents.
     """
-    client.delete_collection(COLLECTION_NAME)
+    if collection_exists(client):
+        client.delete_collection(COLLECTION_NAME)
     create_collection(client)
     print(f"Collection reset: {COLLECTION_NAME}")
 
@@ -125,9 +139,8 @@ if __name__ == "__main__":
     chunks = generate_embeddings(chunks, model)
 
     client = get_qdrant_client()
-    create_collection(client)
+    reset_collection(client)
     store_embeddings(client, chunks)
-
     get_collection_stats(client)
 
     query = "Qu'est-ce que le codage de Huffman ?"
