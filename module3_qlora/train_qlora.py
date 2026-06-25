@@ -45,7 +45,8 @@ def load_model_and_tokenizer():
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
         quantization_config=bnb_config,
-        device_map="auto",
+        #device_map="auto",
+        device_map={"": 0},
         trust_remote_code=True
     )
 
