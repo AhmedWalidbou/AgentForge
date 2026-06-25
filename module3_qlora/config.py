@@ -1,28 +1,28 @@
-# Module 3 — QLoRA Fine-tuning Configuration (T4 GPU)
+# Module 3 — QLoRA Fine-tuning Configuration (T4 GPU - Memory Optimized)
 
 # Model
 BASE_MODEL = "mistralai/Mistral-7B-Instruct-v0.2"
 NEW_MODEL = "agentforge-mistral-7b-qlora"
 
-# QLoRA parameters — T4 optimized
-LORA_R = 16
-LORA_ALPHA = 32
+# QLoRA parameters
+LORA_R = 8
+LORA_ALPHA = 16
 LORA_DROPOUT = 0.05
 TARGET_MODULES = ["q_proj", "v_proj"]
 
-# Training parameters — T4 optimized
+# Training parameters
 NUM_EPOCHS = 3
-BATCH_SIZE = 2
-GRADIENT_ACCUMULATION_STEPS = 8
-LEARNING_RATE = 1e-4
-MAX_LENGTH = 512
-WARMUP_RATIO = 0.05
+BATCH_SIZE = 1
+GRADIENT_ACCUMULATION_STEPS = 16
+LEARNING_RATE = 2e-4
+MAX_LENGTH = 256
+WARMUP_RATIO = 0.03
 WEIGHT_DECAY = 0.01
 
 # Dataset
 DATASET_NAME = "HuggingFaceH4/ultrachat_200k"
 DATASET_SPLIT = "train_sft"
-MAX_SAMPLES = 1000
+MAX_SAMPLES = 500
 
 # Output
 OUTPUT_DIR = "agentforge-mistral-qlora"
