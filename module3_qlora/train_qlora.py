@@ -94,7 +94,7 @@ def train(model, tokenizer, dataset):
         warmup_ratio=WARMUP_RATIO,
         weight_decay=WEIGHT_DECAY,
         fp16=True,
-        evaluation_strategy="epoch",
+        eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,
         logging_steps=50,
