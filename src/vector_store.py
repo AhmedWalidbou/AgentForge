@@ -7,6 +7,8 @@ import os
 
 COLLECTION_NAME = "agentforge"
 VECTOR_SIZE = 384
+#VECTOR_SIZE = 768
+
 MIN_SCORE = 0.3
 
 
