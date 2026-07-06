@@ -74,9 +74,10 @@ def ask(request: AskRequest):
     Ask a question to the multi-agent system.
     Runs Reader -> Analyst -> Critic pipeline.
     """
-    from use_cases import get_system_prompt
-    from pipeline_wrapper import run_pipeline
-
+    #from use_cases import get_system_prompt
+    #from pipeline_wrapper import run_pipeline
+    from api.use_cases import get_system_prompt
+    from api.pipeline_wrapper import run_pipeline
     start = time.time()
 
     system_prompt = get_system_prompt(request.use_case)
