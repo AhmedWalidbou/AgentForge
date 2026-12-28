@@ -8,7 +8,7 @@ RUN pip install --no-cache-dir --timeout 300 \
     python-dotenv \
     qdrant-client \
     pypdf \
-    "mistralai>=1.0.0"
+    "mistralai>=1.0,<2.0"
 
 RUN pip install --no-cache-dir --timeout 300 \
     torch --index-url https://download.pytorch.org/whl/cpu
